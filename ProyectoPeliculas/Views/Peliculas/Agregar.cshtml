@@ -1,0 +1,83 @@
+﻿@model ProyectoPeliculas.Models.Pelicula;
+
+@{
+    ViewData["Title"] = "Películas - Agregar";
+}
+
+
+<h2>Agregar Película</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Director</label>
+        <input asp-for="Director" class="form-control" />
+        <span asp-validation-for="Director" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Año de Estreno</label>
+        <input asp-for="AnioEstreno" type="number" class="form-control" />
+        <span asp-validation-for="AnioEstreno" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Sinopsis</label>
+        <textarea asp-for="Sinopsis" class="form-control"></textarea>
+        <span asp-validation-for="Sinopsis" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Imagen</label>
+        <input type="file" name="imagen" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.querySelector("form").addEventListener("submit", function (e) {
+            const nombre = document.querySelector("[name='Nombre']").value.trim();
+            const director = document.querySelector("[name='Director']").value.trim();
+            const anio = document.querySelector("[name='AnioEstreno']").value.trim();
+            const sinopsis = document.querySelector("[name='Sinopsis']").value.trim();
+            const imagen = document.querySelector("[name='imagen']").value.trim();
+
+            if (!nombre || !director || !anio || !sinopsis || !imagen) {
+                e.preventDefault();
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Campos obligatorios',
+                    text: 'Debes completar todos los campos y seleccionar una imagen.'
+                });
+                return;
+            }
+
+            const anioNum = parseInt(anio);
+            if (anioNum < 1900 || anioNum > 2100) {
+                e.preventDefault();
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Año inválido',
+                    text: 'El año debe estar entre 1900 y 2100.'
+                });
+            }
+        });
+    </script>
+}
+

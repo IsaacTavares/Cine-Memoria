@@ -1,0 +1,66 @@
+﻿@model ProyectoPeliculas.Models.Pelicula;
+
+@{
+    ViewData["Title"] = "Películas - Editar";
+}
+
+<!--encabezado-->
+<h2>Editar Película</h2>
+
+<!--mensaje de error-->
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger text-center fw-bold">
+        <i class="bi bi-exclamation-triangle"></i> @ViewBag.Error
+    </div>
+}
+
+<!--formulario de edicion-->
+<form method="post" enctype="multipart/form-data">
+
+    <!--campo oculto para el id-->
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Director</label>
+        <input asp-for="Director" class="form-control" />
+        <span asp-validation-for="Director" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Año de Estreno</label>
+        <input asp-for="AnioEstreno" type="number" class="form-control" />
+        <span asp-validation-for="AnioEstreno" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Sinopsis</label>
+        <textarea asp-for="Sinopsis" class="form-control"></textarea>
+        <span asp-validation-for="Sinopsis" class="text-danger"></span>
+    </div>
+
+    <!--imagen actual + nueva-->
+    <div class="mb-3">
+        <label>Imagen actual:</label><br />
+        @if (!string.IsNullOrEmpty(Model.ImagenRuta))
+        {
+            <img src="@Model.ImagenRuta" width="100" class="rounded mb-2" />
+        }
+        <input type="file" name="imagen" class="form-control" />
+    </div>
+    <!--botones-->
+    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

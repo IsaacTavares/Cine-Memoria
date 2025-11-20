@@ -1,0 +1,34 @@
+﻿@model ProyectoPeliculas.Models.Pelicula;
+
+@{
+    ViewData["Title"] = "Películas - Eliminar";
+}
+
+<!--encabezado-->
+<h2>Eliminar Película</h2>
+
+<div class="alert alert-warning">
+    ¿Estás seguro de eliminar la película <strong>@Model.Nombre</strong>?
+</div>
+
+<!--formulario de confirmacion-->
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Director:</label> @Model.Director
+    </div>
+    <div class="mb-3">
+        <label>Año:</label> @Model.AnioEstreno
+    </div>
+    <div class="mb-3">
+        <label>Sinopsis:</label> @Model.Sinopsis
+    </div>
+    @if (!string.IsNullOrEmpty(Model.ImagenRuta))
+    {
+        <img src="@Model.ImagenRuta" width="120" class="rounded mb-3" />
+    }
+
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
